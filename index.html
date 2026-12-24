@@ -419,7 +419,7 @@ vWp=(modelMatrix*vec4(transformed,1.)).xyz;`),p.fragmentShader=p.fragmentShader.
    if(wt){if(sh>.0006)ds+=sc*BRDF_GGX(Sd,V_,Nw,pm);ds=ds/(1.+max(ds.r,max(ds.g,ds.b))*uGl)*mix(.30,.75,w2_);
     vec3 r_=reflect(-V_,Nw),rr=normalize(mix(r_,Nw,pm.roughness*pm.roughness)),ra=skyIrr(rr)*envMapIntensity,s1=vec3(0.),s2=vec3(0.);if(pm.roughness<.6)ra=mix(textureCubeUV(envMap,rr,pm.roughness).rgb*envMapIntensity,ra,smoothstep(.42,.6,pm.roughness));else ra=ib*.3183;
     computeMultiscattering(Nw,V_,pm.specularColor,1.,pm.roughness,s1,s2);float sk_=.40;if(rg_<.55)sk_=mix(.40,tl_(r_),smoothstep(.55,.12,rg_));
-    ds+=(ra*s1+s2*ib*RECIPROCAL_PI)*mix(vec3(.15,.18,.135),vec3(1.),sk_)*mix(.55,1.,w2_);
+    ds+=(ra*s1+s2*ib*RECIPROCAL_PI)*mix(vec3(.105,.115,.090),vec3(1.),sk_)*mix(.55,1.,w2_);
    }else{float f_=1.-clamp(dot(V_,normalize(V_+Sd)),0.,1.),g_=f_*f_;ds=sc*((.04+.96*g_*g_*f_)*.055/(max(nl,0.)+max(dot(Nw,V_),0.)+.04))+ib*.0016;}
    reflectedLight.directDiffuse=(sc+ir)*al*RECIPROCAL_PI;reflectedLight.indirectDiffuse=(ib*.98+hm)*al*RECIPROCAL_PI;reflectedLight.directSpecular=ds;`+h.slice(g+d.length)}};s.onBeforeCompile=f(`{vec2 w_=vWp.xz,gu_=w_/${(he*2).toFixed(1)}+.5,uv=w_/2.56,dx_=dFdx(uv),dy_=dFdy(uv),bx_=dx_*.7071,by_=dy_*.7071;vec4 gk_=textureLod(gMask,gu_,0.);vec4 vq_=texture2D(vegMap,gu_)*(1.-smoothstep(84.,91.,max(abs(w_.x),abs(w_.y))));float T_=vq_.a;float r_=length(w_),vg_=max(vq_.r,vq_.g*.92),n1_=texture2D(nT,w_*.1063).r,n2_=gk_.r,n3_=gk_.a-.47,fl=(1.-smoothstep(46.,62.,r_))*smoothstep(.985,.996,vWn.y);
     float rx=w_.x-sin(w_.y*.05)*1.2*clamp((w_.y-26.)/20.,0.,1.),rl=smoothstep(6.2,8.5,w_.y)*(1.-smoothstep(56.,66.,w_.y)),ax=abs(rx)+(n1_-.47)*1.1,rw=(1.-smoothstep(1.75,2.35,ax))*rl;
@@ -439,7 +439,7 @@ vWp=(modelMatrix*vec4(transformed,1.)).xyz;`),p.fragmentShader=p.fragmentShader.
      vec3 k_=textureGrad(tCl,vec2(s_,-t_)*.390625,vec2(dot(dx_,U_),-dot(dx_,d_)),vec2(dot(dy_,U_),-dot(dy_,d_))).rgb;float T=smoothstep(0.,1.,(T_-.5)*1.7+.5+(k_.b-.55)*.8);gn_=gn_*(1.-.50*T)+(U_*(k_.x*2.-1.)-d_*(k_.y*2.-1.))*.98*T;
      c=mix(c,vec3(dot(c,vec3(.3,.55,.15)))*vec3(1.17,.93,.70),T*.55)*mix(1.,.32+.80*smoothstep(-.05,.85,k_.b),T);}
     float mud=0.,rp=0.,rq=0.,dw=0.,hp=(n.b-.4)*.10;
-    if(rw>.002){vec3 rN=textureGrad(tRn,vec2(rx/5.+.5,w_.y*.1),dx_*vec2(.512,.256),dy_*vec2(.512,.256)).rgb;float lv=.04+.62*textureLod(nT,vec2(.37,w_.y*.0173),0.).r,fw=min(.25,max(length(dx_),length(dy_))*10.);mud=rw*smoothstep(.80,.30,rN.b);c*=mix(1.,.80,rw)*mix(1.,.62,mud);gn_+=(rN.xy*2.-1.)*1.25*rw;
+    if(rw>.002){vec3 rN=textureGrad(tRn,vec2(rx/5.+.5,w_.y*.1),dx_*vec2(.512,.256),dy_*vec2(.512,.256)).rgb;float lv=-.03+.60*textureLod(nT,vec2(.37,w_.y*.0173),0.).r+.46*(textureLod(nT,vec2(.71,w_.y*.083+rx*.02),0.).r-.5),fw=min(.25,max(length(dx_),length(dy_))*10.);mud=rw*smoothstep(.80,.30,rN.b);c*=mix(1.,.80,rw)*mix(1.,.62,mud);gn_+=(rN.xy*2.-1.)*1.25*rw;
      float h_=rN.b+hp*1.5+(n1_-.47)*.05;rp=smoothstep(lv+.025+fw,lv-.02-fw,h_)*rw;dw=smoothstep(lv+.01,lv-.26,h_);rq=smoothstep(lv+.24,lv,rN.b)*rw;}
     float pq=smoothstep(.664,.690,gk_.g-hp*.5)*fl*(1.-yw);dw=max(dw*step(.001,rp),smoothstep(.668,.735,gk_.g-hp*.5)*pq);pd_=max(rp,pq);wet_=max(max(mud*.85,rq),smoothstep(.585,.67,gk_.g)*fl*(1.-yw*.6));
     c*=mix(1.,.55,wet_);c=mix(c,mix(c*.80,c*.30+vec3(.047,.037,.026),dw),pd_);gn_*=1.-pd_*.97;
