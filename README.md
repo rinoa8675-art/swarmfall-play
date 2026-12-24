@@ -4,6 +4,7 @@
 
 **바로 플레이: https://rinoa8675-art.github.io/swarmfall-play/**
 
+- 한국어 · English · 中文. 기기 말에 맞춰 시작하고 첫 화면 오른쪽 위에서 바꿀 수 있습니다. (Starts in your device language: [English](https://rinoa8675-art.github.io/swarmfall-play/?lang=en) · [中文](https://rinoa8675-art.github.io/swarmfall-play/?lang=zh))
 - 폰 가로 화면용입니다. 세로로 들고 있어도 가로로 실행됩니다. PC(키보드·마우스)와 게임패드도 됩니다.
 - 첫 실행 때 약 18MB를 내려받습니다. 와이파이에서 여는 것을 권합니다.
 - 진행(해금·재화)은 각자의 기기 브라우저에 저장됩니다. 서버로 보내는 정보는 없습니다.
