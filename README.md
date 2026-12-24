@@ -1,4 +1,4 @@
-# 스웜폴: 최후의 전초기지 (베타 0.64)
+# 스웜폴: 최후의 전초기지 (베타 0.65)
 
 안개 낀 숲의 전초기지 K-7에서 몰려오는 거대 곤충 군체를 상대로 살아남는 1인칭 웨이브 슈터입니다.
 
@@ -24,5 +24,5 @@
 - 벌레·병사·총·벙커·전초기지·포탑 모델, 화면 그림: 직접 제작.
 - 숲 바닥·바위·나무·풀·소품 스캔과 하늘: [Poly Haven](https://polyhaven.com) — CC0.
 - 총성·재장전 소리: The Free Firearm Sound Library (Ben Jaszczak 외, 2014) — CC0 1.0. 그 밖의 효과음과 음악은 직접 합성.
-- 글꼴: Black Han Sans, Chakra Petch — SIL Open Font License 1.1 (`licenses/`).
+- 글꼴: Black Han Sans — SIL Open Font License 1.1 (`licenses/`).
 - [three.js](https://threejs.org) r160 — MIT (`vendor/three/LICENSE`).
